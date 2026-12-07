@@ -1,0 +1,12 @@
+services:
+  db:
+    image: postgres:17
+    container_name: lantern-db
+    environment: 
+      POSTGRES_USER: lantern
+      POSTGRES_PASSWORD: lantern
+      POSTGRES_DB: lantern
+    ports: ["5432:5432"]
+    volumes: [lantern-pgdata:/var/lib/postgresql/data]
+volumes:
+  lantern-pgdata:
