@@ -1,8 +1,9 @@
-// import "server-only";
+import "server-only";
 import { env } from "@/server/env"
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { prisma } from "@/server/db";
+import { nextCookies } from "better-auth/next-js";
 
 export const auth = betterAuth({
     database : prismaAdapter(prisma, {
@@ -18,5 +19,6 @@ export const auth = betterAuth({
       ...(env.GITHUB_CLIENT_ID && env.GITHUB_CLIENT_SECRET && {
         github: { clientId: env.GITHUB_CLIENT_ID, clientSecret: env.GITHUB_CLIENT_SECRET },
       }),
-    }
+    },
+    plugins : [nextCookies()]
 })
