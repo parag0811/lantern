@@ -1,5 +1,5 @@
 import Link from "next/link";
-import SignupForm from "./_components/SignupForm";
+import AuthFlip from "../_components/AuthFlip";
 
 export default function SignupPage() {
   return (
@@ -52,19 +52,8 @@ export default function SignupPage() {
         </Link>
       </div>
 
-      <div className="relative flex flex-1 flex-col items-center justify-center gap-[18px] pt-[34px] pb-2 max-[1024px]:pt-[26px]">
-        <div className="flex w-full max-w-[414px] flex-col items-center gap-[5px] text-center">
-          <h2 className="m-0 text-[clamp(1.75rem,3vw,2.05rem)] font-medium leading-[1.06] tracking-[-0.04em] max-[480px]:text-[1.6rem]">
-            Create your Lantern account
-          </h2>
-          <p className="m-0 text-[0.9375rem] text-ink-3">
-            Your first cited answer is two minutes away.
-          </p>
-        </div>
-
-        <div className="w-full max-w-[414px]">
-          <SignupForm />
-        </div>
+      <div className="relative flex flex-1 flex-col items-center justify-center pt-[34px] pb-2 max-[1024px]:pt-[26px]">
+        <AuthFlip initial="signup" />
       </div>
 
       <p className="mt-[26px] flex flex-wrap justify-center gap-x-3.5 gap-y-1 font-auth-mono text-[0.625rem] tracking-[0.04em] text-ink-3">

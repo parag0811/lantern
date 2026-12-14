@@ -1,11 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 
-export default function SignupForm() {
+export default function SignupForm({ onFlip }: { onFlip: () => void }) {
   const [error, setError] = useState<string | null | undefined>(null);
   const [pending, setPending] = useState<boolean>(false);
   const router = useRouter();
@@ -203,12 +202,13 @@ export default function SignupForm() {
 
       <p className="mt-[15px] text-center text-[0.8438rem] text-ink-3">
         Already have an account?{" "}
-        <Link
-          className="border-b border-line-2 font-medium text-ink transition-colors hover:border-ink"
-          href="/login"
+        <button
+          className="cursor-pointer border-b border-line-2 bg-transparent p-0 font-medium text-ink transition-colors hover:border-ink"
+          type="button"
+          onClick={onFlip}
         >
           Sign in
-        </Link>
+        </button>
       </p>
     </section>
   );
