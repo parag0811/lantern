@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { authClient } from "@/lib/auth-client";
 
 const links = [
   { href: "#how", label: "How it works" },
@@ -12,6 +13,7 @@ const links = [
 
 export default function LandingNav() {
   const [open, setOpen] = useState(false);
+  const { data: session } = authClient.useSession();
 
   return (
     <header className="fixed top-4 left-1/2 z-[100] w-[min(860px,calc(100%-28px))] -translate-x-1/2 max-[760px]:top-2.5">
@@ -59,37 +61,63 @@ export default function LandingNav() {
             </Link>
           ))}
         </nav>
-
         <div className="flex flex-none items-center gap-1">
-          <Link
-            href="/login"
-            className="rounded-full px-2.5 py-[9px] text-sm font-medium text-ink-2 transition-colors duration-200 hover:text-ink max-[940px]:hidden"
-          >
-            Sign in
-          </Link>
-
-          <Link
-            href="/signup"
-            className="group inline-flex min-h-10 items-center justify-center gap-[7px] rounded-full border border-transparent bg-ink px-4 text-sm font-medium tracking-[-0.01em] text-white transition-colors duration-200 hover:bg-[#2b2721]"
-          >
-            Get started
-            <svg
-              className="transition-transform duration-300 group-hover:translate-x-[3px]"
-              width="12"
-              height="12"
-              viewBox="0 0 16 16"
-              fill="none"
-              aria-hidden="true"
+          {session ? (
+            <Link
+              href="/repos"
+              className="group inline-flex min-h-10 items-center justify-center gap-[7px] rounded-full border border-transparent bg-ink px-4 text-sm font-medium tracking-[-0.01em] text-white transition-colors duration-200 hover:bg-[#2b2721]"
             >
-              <path
-                d="M2.5 8h11M9 3.5 13.5 8 9 12.5"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </Link>
+              Open Lantern
+              <svg
+                className="transition-transform duration-300 group-hover:translate-x-[3px]"
+                width="12"
+                height="12"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2.5 8h11M9 3.5 13.5 8 9 12.5"
+                  stroke="currentColor"
+                  strokeWidth="1.7"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </Link>
+          ) : (
+            <>
+              <Link
+                href="/login"
+                className="rounded-full px-2.5 py-[9px] text-sm font-medium text-ink-2 transition-colors duration-200 hover:text-ink max-[940px]:hidden"
+              >
+                Sign in
+              </Link>
+
+              <Link
+                href="/signup"
+                className="group inline-flex min-h-10 items-center justify-center gap-[7px] rounded-full border border-transparent bg-ink px-4 text-sm font-medium tracking-[-0.01em] text-white transition-colors duration-200 hover:bg-[#2b2721]"
+              >
+                Get started
+                <svg
+                  className="transition-transform duration-300 group-hover:translate-x-[3px]"
+                  width="12"
+                  height="12"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2.5 8h11M9 3.5 13.5 8 9 12.5"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </Link>
+            </>
+          )}
 
           <button
             type="button"
@@ -130,13 +158,23 @@ export default function LandingNav() {
                   {link.label}
                 </Link>
               ))}
-              <Link
-                href="/login"
-                onClick={() => setOpen(false)}
-                className="px-0.5 py-[11px] text-lg font-medium tracking-[-0.03em]"
-              >
-                Sign in
-              </Link>
+              {session ? (
+                <Link
+                  href="/repos"
+                  onClick={() => setOpen(false)}
+                  className="px-0.5 py-[11px] text-lg font-medium tracking-[-0.03em]"
+                >
+                  Open Repos
+                </Link>
+              ) : (
+                <Link
+                  href="/login"
+                  onClick={() => setOpen(false)}
+                  className="px-0.5 py-[11px] text-lg font-medium tracking-[-0.03em]"
+                >
+                  Sign in
+                </Link>
+              )}
             </nav>
           </motion.div>
         )}

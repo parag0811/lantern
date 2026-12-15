@@ -7,14 +7,13 @@
 - [ ] GitHub repo created and pushed (you said there was none, so tick it once pushed)
 
 ## Phase 0: Foundation (Days 1 to 2)
-**Learn:** Zod env validation, `AppError` classes, pino logging and request IDs, Prisma client singleton, middleware (`proxy.ts` in new Next.js versions), security headers, Better Auth sessions and rate limiting, role vs ownership (404 not 403), TanStack Query basics, Redux Toolkit basics, Vitest.
+**Learn:** Zod env validation, `AppError` classes, pino logging and request IDs, Prisma client singleton, middleware (`proxy.ts` in new Next.js versions), security headers, Better Auth sessions and rate limiting, role vs ownership (404 not 403), TanStack Query basics, Redux Toolkit basics.
 - [ ] Set up Prisma and connect to Postgres
 - [ ] Validate env vars at startup
 - [ ] Add the logger, request ID and standard error shape
 - [ ] Add Better Auth (signup, login, logout)
 - [ ] Build login and signup pages, plus providers
 - [ ] Add the protected-route checks (401, 403, 404, 400)
-- [ ] Write tests for those checks
 
 ## Scan (Day 3)
 **Learn:** filesystem walking and ignore rules, path traversal, status fields for long jobs, idempotency (rescanning without duplicates, using a content hash), polling with `refetchInterval`.
